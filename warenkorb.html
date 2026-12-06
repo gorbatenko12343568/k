@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warenkorb – KSpiel</title>
+<meta name="description" content="Ihr Warenkorb bei KSpiel. Bestellung als Gast, Zahlung wird in diesem Studienprojekt nur simuliert.">
+<meta name="theme-color" content="#14121F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<p class="study-note">Fiktiver Webshop – Studienprojekt (Daten- und Informatikrecht, TU Wien). Es finden keine echten Käufe statt. <a href="impressum.html#studienprojekt">Mehr dazu</a></p>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/img/kspiel-wortbildmarke.svg" alt="KSpiel – zur Startseite" width="239" height="64"></a>
+    <button class="btn btn-ghost btn-small nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü</button>
+    <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="spiele.html">Spiele</a></li>
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a class="cart-link" href="warenkorb.html" aria-current="page">Warenkorb <span class="count" data-cart-count aria-hidden="true">0</span><span class="visually-hidden" data-cart-label>0 Spiele im Warenkorb</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="container narrow">
+  <header class="page-head">
+    <h1>Warenkorb</h1>
+  </header>
+
+  <div id="cart-root">
+    <h2 id="cart-heading" tabindex="-1">Ihre Auswahl</h2>
+    <p id="cart-empty">Ihr Warenkorb ist leer. <a href="spiele.html">Zu den Spielen</a></p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <div id="cart-summary" hidden>
+      <p class="cart-total"><span>Gesamtsumme</span> <strong id="cart-sum">0,00 €</strong></p>
+      <p class="hint">Darin enthalten: 20 % USt. (<span id="cart-vat">0,00 €</span>). Keine Versandkosten – Lieferung als Download.</p>
+    </div>
+
+    <section id="checkout" aria-labelledby="checkout-title" hidden>
+      <h2 id="checkout-title">Bestellen als Gast</h2>
+      <p>Wir fragen nur ab, was wir für die Lizenz und die Rechnung brauchen. Ein Kundenkonto ist nicht nötig. Pflichtfelder sind mit <span class="req" aria-hidden="true">*</span><span class="visually-hidden">Stern</span> markiert.</p>
+      <form id="checkout-form" class="form" novalidate>
+        <div class="error-summary" tabindex="-1" hidden>
+          <h2>Bitte korrigieren Sie folgende Angaben:</h2>
+          <ul></ul>
+        </div>
+
+        <div class="field">
+          <label for="co-name">Vor- und Nachname <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="co-name" name="name" autocomplete="name" required data-validate data-label="Ihren Namen" aria-describedby="co-name-error">
+          <p class="error-text" id="co-name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="co-email">E-Mail-Adresse <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="co-email-hint">An diese Adresse senden wir Rechnung, Lizenzschlüssel und Download-Link.</p>
+          <input type="email" id="co-email" name="email" autocomplete="email" required data-validate data-label="Ihre E-Mail-Adresse" aria-describedby="co-email-hint co-email-error">
+          <p class="error-text" id="co-email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="co-country">Land <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="co-country-hint">Wird für die korrekte Umsatzsteuer benötigt.</p>
+          <select id="co-country" name="country" autocomplete="country-name" required data-validate data-label="Ihr Land" aria-describedby="co-country-hint co-country-error">
+            <option value="">Bitte wählen</option>
+            <option>Österreich</option>
+            <option>Deutschland</option>
+            <option>Schweiz</option>
+            <option>Anderes EU-Land</option>
+          </select>
+          <p class="error-text" id="co-country-error"></p>
+        </div>
+
+        <fieldset>
+          <legend>Zahlungsart</legend>
+          <p class="hint">In diesem Studienprojekt wird die Zahlung nur simuliert. Es werden keine Zahlungsdaten abgefragt oder übertragen.</p>
+          <div class="check"><input type="radio" id="pay-card" name="payment" value="karte" checked><label for="pay-card">Kreditkarte (simuliert)</label></div>
+          <div class="check"><input type="radio" id="pay-bank" name="payment" value="bank"><label for="pay-bank">Online-Banking-Überweisung (simuliert)</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Zustimmungen</legend>
+          <div class="field">
+            <div class="check">
+              <input type="checkbox" id="co-eula" required data-validate data-label="Lizenzbedingungen" data-msg="Bitte akzeptieren Sie die Lizenzbedingungen." aria-describedby="co-eula-error">
+              <label for="co-eula">Ich habe die <a href="lizenz.html">Lizenzbedingungen (EULA)</a> gelesen und akzeptiere sie. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <p class="error-text" id="co-eula-error"></p>
+          </div>
+          <div class="field">
+            <div class="check">
+              <input type="checkbox" id="co-fagg" required data-validate data-label="Beginn der Bereitstellung" data-msg="Bitte bestätigen Sie den sofortigen Beginn der Bereitstellung, damit wir den Download freischalten können." aria-describedby="co-fagg-error">
+              <label for="co-fagg">Ich verlange ausdrücklich, dass KSpiel vor Ablauf der 14-tägigen Rücktrittsfrist mit der Bereitstellung des Downloads beginnt. Mir ist bekannt, dass ich damit mein Rücktrittsrecht verliere. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <p class="error-text" id="co-fagg-error"></p>
+          </div>
+        </fieldset>
+
+        <p class="hint">Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <a href="datenschutz.html#bestellung">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn">Zahlungspflichtig bestellen (simuliert)</button>
+      </form>
+    </section>
+  </div>
+
+  <section id="order-done" class="success-box" hidden aria-labelledby="done-title">
+    <h2 id="done-title" tabindex="-1">Danke für Ihre Bestellung!</h2>
+    <p>Dies ist eine simulierte Bestellung. Es wurde nichts abgebucht und keine E-Mail versendet. Ihre (fiktiven) Lizenzschlüssel:</p>
+    <ul id="order-keys"></ul>
+    <p><a href="spiele.html">Zurück zu den Spielen</a></p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>KSpiel GmbH</h2>
+        <p>Beispielgasse 67/2<br>1040 Wien, Österreich<br><span class="visually-hidden">(fiktive Adresse)</span></p>
+      </div>
+      <div>
+        <h2>Hilfe &amp; Kontakt</h2>
+        <ul>
+          <li><a href="kontakt.html">Kontaktformular</a></li>
+          <li><a href="mailto:hallo@kspiel.example">hallo@kspiel.example</a></li>
+          <li><a href="tel:+4310000000">+43 1 000 00 00</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen (EULA)</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien-lizenzen.html">Medien &amp; Lizenzen</a></li>
+          <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">© 2026 KSpiel GmbH (fiktiv). Alle Rechte vorbehalten. KSpiel ist ein Projekt im Rahmen der LVA Daten- und Informatikrecht.</p>
+  </div>
+</footer>
+<div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="consent" id="consent-dialog" aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <h2 id="consent-title" tabindex="-1">Datenschutz-Einstellungen</h2>
+  <p id="consent-desc">Wir speichern technisch notwendige Daten (Warenkorb, Ihre Auswahl hier) lokal in Ihrem Browser. Mit Ihrer Einwilligung setzen wir zusätzlich ein Statistik-Cookie für eine datensparsame Reichweitenmessung (in diesem Studienprojekt nur simuliert). Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. Details in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+  <div class="consent-options">
+    <div class="check"><input type="checkbox" id="consent-notwendig" checked disabled><label for="consent-notwendig"><strong>Notwendig</strong> – Warenkorb und Einwilligungsstatus (immer aktiv)</label></div>
+    <div class="check"><input type="checkbox" id="consent-statistik"><label for="consent-statistik"><strong>Statistik</strong> – anonymisierte Nutzungsstatistik, Speicherdauer 6 Monate</label></div>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-secondary" data-consent="reject">Alle ablehnen</button>
+    <button type="button" class="btn btn-ghost" data-consent="save">Auswahl speichern</button>
+    <button type="button" class="btn btn-secondary" data-consent="accept">Alle akzeptieren</button>
+  </div>
+</dialog>
+</body>
+</html>

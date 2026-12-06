@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – KSpiel</title>
+<meta name="description" content="So erreichen Sie KSpiel: Kontaktformular, E-Mail, Telefon und Adresse in Wien.">
+<meta name="theme-color" content="#14121F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<p class="study-note">Fiktiver Webshop – Studienprojekt (Daten- und Informatikrecht, TU Wien).
+   Es finden keine echten Käufe statt. <a href="impressum.html#studienprojekt">Mehr dazu</a></p>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/img/kspiel-wortbildmarke.svg" alt="KSpiel – zur Startseite" width="239" height="64"></a>
+    <button class="btn btn-ghost btn-small nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü</button>
+    <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="spiele.html">Spiele</a></li>
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        <li><a class="cart-link" href="warenkorb.html">Warenkorb <span class="count" data-cart-count aria-hidden="true">0</span><span class="visually-hidden" data-cart-label>0 Spiele im Warenkorb</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="container">
+  <header class="page-head">
+    <h1>Kontakt</h1>
+    <p>Fragen zu einem Spiel, zur Lizenz oder zur Barrierefreiheit? Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+  </header>
+
+  <div class="grid" style="align-items:start">
+    <section aria-labelledby="direct">
+      <h2 id="direct" style="margin-top:0">Direkt erreichen</h2>
+      <div class="legal">
+        <dl>
+          <dt>E-Mail</dt><dd><a href="mailto:hallo@kspiel.example">hallo@kspiel.example</a></dd>
+          <dt>Telefon</dt><dd><a href="tel:+4310000000">+43 1 000 00 00</a></dd>
+          <dt>Adresse</dt><dd>KSpiel GmbH<br>Beispielgasse 67/2<br>1040 Wien, Österreich</dd>
+        </dl>
+      </div>
+      <p>Barrieren auf unserer Website melden: <a href="mailto:barrierefreiheit@kspiel.example">barrierefreiheit@kspiel.example</a></p>
+      <p class="hint">Alle Kontaktdaten sind fiktiv (Studienprojekt).</p>
+    </section>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title" style="margin-top:0">Kontaktformular</h2>
+      <p>Pflichtfelder sind mit <span class="req" aria-hidden="true">*</span><span class="visually-hidden">Stern</span> markiert.</p>
+      <form id="contact-form" class="form" novalidate>
+        <div class="error-summary" tabindex="-1" hidden>
+          <h2>Bitte korrigieren Sie folgende Angaben:</h2>
+          <ul></ul>
+        </div>
+        <div class="field">
+          <label for="ct-name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ct-name" name="name" autocomplete="name" required data-validate data-label="Ihren Namen" aria-describedby="ct-name-error">
+          <p class="error-text" id="ct-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-email">E-Mail-Adresse <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="ct-email" name="email" autocomplete="email" required data-validate data-label="Ihre E-Mail-Adresse" aria-describedby="ct-email-error">
+          <p class="error-text" id="ct-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-msg">Nachricht <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="ct-msg" name="message" required data-validate data-label="eine Nachricht" aria-describedby="ct-msg-error"></textarea>
+          <p class="error-text" id="ct-msg-error"></p>
+        </div>
+        <p class="hint">Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten, und löschen sie 6 Monate nach Abschluss. Mehr dazu in der <a href="datenschutz.html#kontakt">Datenschutzerklärung</a>.</p>
+        <button type="submit" class="btn">Nachricht senden (simuliert)</button>
+      </form>
+      <div id="contact-done" class="success-box" hidden>
+        <h2 tabindex="-1">Danke für Ihre Nachricht!</h2>
+        <p>Dies ist eine Simulation – es wurde nichts versendet oder gespeichert.</p>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>KSpiel GmbH</h2>
+        <p>Beispielgasse 67/2<br>1040 Wien, Österreich<br><span class="visually-hidden">(fiktive Adresse)</span></p>
+      </div>
+      <div>
+        <h2>Hilfe &amp; Kontakt</h2>
+        <ul>
+          <li><a href="kontakt.html">Kontaktformular</a></li>
+          <li><a href="mailto:hallo@kspiel.example">hallo@kspiel.example</a></li>
+          <li><a href="tel:+4310000000">+43 1 000 00 00</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen (EULA)</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien-lizenzen.html">Medien &amp; Lizenzen</a></li>
+          <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">© 2026 KSpiel GmbH (fiktiv). Alle Rechte vorbehalten. KSpiel ist ein Projekt im Rahmen der LVA Daten- und Informatikrecht.</p>
+  </div>
+</footer>
+<div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="consent" id="consent-dialog" aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <h2 id="consent-title" tabindex="-1">Datenschutz-Einstellungen</h2>
+  <p id="consent-desc">Wir speichern technisch notwendige Daten (Warenkorb, Ihre Auswahl hier) lokal in Ihrem Browser. 
+    Mit Ihrer Einwilligung setzen wir zusätzlich ein Statistik-Cookie für eine datensparsame Reichweitenmessung 
+    (in diesem Studienprojekt nur simuliert). Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. 
+    Details in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+  <div class="consent-options">
+    <div class="check"><input type="checkbox" id="consent-notwendig" checked disabled><label for="consent-notwendig"><strong>Notwendig</strong> – Warenkorb und Einwilligungsstatus (immer aktiv)</label></div>
+    <div class="check"><input type="checkbox" id="consent-statistik"><label for="consent-statistik"><strong>Statistik</strong> – anonymisierte Nutzungsstatistik, Speicherdauer 6 Monate</label></div>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-secondary" data-consent="reject">Alle ablehnen</button>
+    <button type="button" class="btn btn-ghost" data-consent="save">Auswahl speichern</button>
+    <button type="button" class="btn btn-secondary" data-consent="accept">Alle akzeptieren</button>
+  </div>
+</dialog>
+</body>
+</html>
